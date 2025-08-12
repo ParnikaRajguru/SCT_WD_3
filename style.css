@@ -1,0 +1,128 @@
+:root {
+    --bg-dark: #1e1e2f;
+    --board-bg: #2a2a40;
+    --accent1: #ff00cc;
+    --accent2: #3333ff;
+    --cell-size: 100px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: #fff;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.site-header {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    background-clip: text; 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin: 0;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.turn-indicator {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-template-rows: repeat(3, var(--cell-size));
+    gap: 5px;
+    background-color: var(--board-bg);
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: #3b3b5a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--board-bg);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.mode-btn, .difficulty-btn {
+    margin: 5px;
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 500px) {
+    :root {
+        --cell-size: 80px;
+    }
+    .scoreboard {
+        flex-direction: column;
+        align-items: center;
+    }
+}
